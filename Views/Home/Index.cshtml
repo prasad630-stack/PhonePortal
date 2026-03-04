@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Home";
+    var brands = (IEnumerable<DeviceHubLite.Models.Brand>)ViewBag.Brands;
+    var providers = (IEnumerable<DeviceHubLite.Models.InsuranceProvider>)ViewBag.Providers;
+}
+<section class="hero bg-gradient-primary text-white rounded-3 p-5 shadow-sm">
+    <h1 class="display-5 fw-bold">Smart Device Inventory (Lite)</h1>
+    <p class="lead mb-0">Manage devices with IMEI validation, browse brands, and track insurance providers.</p>
+</section>
+<div class="row g-4 mt-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm"><div class="card-header bg-white fw-semibold">Famous Brands</div>
+        <ul class="list-group list-group-flush">@foreach (var b in brands){<li class="list-group-item">@b.Name</li>}</ul></div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm"><div class="card-header bg-white fw-semibold">Insurance Providers</div>
+        <ul class="list-group list-group-flush">@foreach (var p in providers){<li class="list-group-item">@p.Name</li>}</ul></div>
+    </div>
+</div>
+<div class="mt-4 d-flex gap-2">
+    <a class="btn btn-primary" asp-controller="Devices" asp-action="Index">Browse Devices</a>
+</div>

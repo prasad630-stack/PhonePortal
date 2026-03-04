@@ -1,0 +1,10 @@
+@model DeviceHubLite.Models.Device
+@{ ViewData["Title"] = "Delete Device"; }
+<h1>Delete Device</h1>
+<hr />
+<div class="alert alert-warning">Are you sure you want to delete <strong>@Model.Brand?.Name @Model.ModelName</strong> (IMEI <code>@Model.Imei</code>)?</div>
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+</form>
